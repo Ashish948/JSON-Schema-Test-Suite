@@ -220,6 +220,23 @@
                     "valid": false
                 }
             ]
+        },
+        {
+            "description": "required compares property names without Unicode normalization",
+            "compatibility": "4",
+            "schema": { "required": ["\u00e4"] },
+            "tests": [
+                {
+                    "description": "a property name with the same code points is present",
+                    "data": { "\u00e4": 1 },
+                    "valid": true
+                },
+                {
+                    "description": "a canonically equivalent property name is not the required one",
+                    "data": { "a\u0308": 1 },
+                    "valid": false
+                }
+            ]
         }
     ]
 }
